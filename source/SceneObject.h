@@ -40,6 +40,10 @@ public:
 
 	void CreatePrimitivesFromMesh(const std::string& meshFilePath);
 
+	AABB GetBounds() const;
+
+	const std::vector<Primitive*>& GetPrimitives() const { return mPrimitives; }
+
 private:
 	Matrix4x4 mObjectToWorld;
 	Matrix4x4 mWorldToObject;

@@ -109,3 +109,15 @@ void SceneObject::CreatePrimitivesFromMesh(const std::string& meshFilePath)
 	}
 
 }
+
+AABB SceneObject::GetBounds() const
+{
+	AABB aabb;
+	for (const Primitive* pPrimitive : mPrimitives)
+	{
+		AABB bounds = pPrimitive->GetBounds();
+		aabb.min = glm::min(aabb.min, bounds.min);
+		aabb.max = glm::max(aabb.max, bounds.max);
+	}
+	return aabb;
+}

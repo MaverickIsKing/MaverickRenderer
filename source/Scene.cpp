@@ -1,11 +1,23 @@
 #include "Scene.h"
+#include "Octree.h"
 
 SceneObject* Scene::Intersect(Ray ray, Intersection& isect) const {
 	SceneObject* pHitObject = nullptr;
-	for (const auto& pSceneObject : mSceneObjects) {
-		if (pSceneObject->Intersect(ray, isect)) {
-			ray.maxt = isect.t;
-			pHitObject = pSceneObject;
+	if (mOctree)
+	{
+		Primitive* pHitPrimitive = mOctree->RayIntersect(ray, isect);
+		if (pHitPrimitive)
+		{
+			pHitObject = pHitPrimitive->GetSceneObject();
+		}
+	}
+	else
+	{
+		for (const auto& pSceneObject : mSceneObjects) {
+			if (pSceneObject->Intersect(ray, isect)) {
+				ray.maxt = isect.t;
+				pHitObject = pSceneObject;
+			}
 		}
 	}
 	return pHitObject;
@@ -32,7 +44,28 @@ Texture* Scene::GetOrCreateTexture(const std::string& filePath)
 	return pTexture;
 }
 
+AABB Scene::GetBounds() const
+{
+	AABB aabb;
+	for (SceneObject* pSceneObject : mSceneObjects)
+	{
+		AABB bounds = pSceneObject->GetBounds();
+		aabb.min = glm::min(aabb.min, bounds.min);
+		aabb.max = glm::max(aabb.max, bounds.max);
+	}
+	return aabb;
+}
+
+void Scene::BuildOctree()
+{
+	mOctree = new Octree(this);
+}
+
 Scene::~Scene() {
+	if (mOctree)
+	{
+		delete mOctree;
+	}
 	for (SceneObject* pSceneObject : mSceneObjects) {
 		if (pSceneObject) {
 			delete pSceneObject;
@@ -46,6 +79,11 @@ Scene::~Scene() {
 	}
 
 	for (auto& pair : mMaterials) {
+		delete pair.second;
+	}
+
+	for (auto& pair : mTextures)
+	{
 		delete pair.second;
 	}
 }

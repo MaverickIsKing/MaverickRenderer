@@ -1,10 +1,11 @@
 #pragma once
-#include "Camera.h"
+#include <map>
 #include "SceneObject.h"
+#include "Camera.h"
 #include "Light.h"
 #include "Texture.h"
-#include <vector>
-#include <map>
+
+class Octree;
 
 class Scene {
 public:
@@ -47,10 +48,18 @@ public:
 
 	Texture* GetOrCreateTexture(const std::string& filePath);
 
+	AABB GetBounds() const;
+
+	const std::vector<SceneObject*>& GetSceneObjects() { return mSceneObjects; }
+
+	void BuildOctree();
+
 private:
 	Camera mCamera;
 	std::vector<SceneObject*> mSceneObjects;
 	std::vector<Light*> mLights;
 	std::map<std::string, Material*> mMaterials;
 	std::map<std::string, Texture*> mTextures;
+
+	Octree* mOctree = nullptr;
 };

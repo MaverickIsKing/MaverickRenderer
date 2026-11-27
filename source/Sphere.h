@@ -11,6 +11,7 @@ public:
 	
 	virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const override;
 
+	virtual AABB GetBounds() const override;
 private:
 	float mRadius;
 };

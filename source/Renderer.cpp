@@ -10,6 +10,7 @@ Renderer::Renderer(int w, int h, int minDepth, int maxDepth, int SamplePerPixel,
     mCurrentPixelIndex = 0;
 
     mScene = Scene::LoadSceneFromXML(filepath, w, h);
+    mScene->BuildOctree();
 
 }
 

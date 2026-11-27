@@ -9,6 +9,8 @@ public:
 	
 	virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const override;
 
+	virtual AABB GetBounds() const override;
+
 private:
 	// vertices in world coord
 	Vector3f mPositions[3];
