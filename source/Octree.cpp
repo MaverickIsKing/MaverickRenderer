@@ -106,7 +106,7 @@ void Octree::ReleaseNode(Node* pNode)
 
 Primitive* Octree::RayNodeIntersect(Node* pNode, Ray& ray, Intersection& isect)
 {
-	if (RayAabbIntersect(ray, pNode->aabb))
+	if (!RayAabbIntersect(ray, pNode->aabb))
 	{
 		return nullptr;
 	}
